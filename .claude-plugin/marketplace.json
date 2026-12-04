@@ -8,7 +8,7 @@
     {
       "name": "exact",
       "source": "./",
-      "description": "Auto-setup and update expo/exact, then follow its start-here guide to build, run and test an Exact app.",
+      "description": "Set up a pinned expo/exact checkout once, then follow its start-here guide to build, run and test an Exact app.",
       "category": "development",
       "keywords": [
         "exact",

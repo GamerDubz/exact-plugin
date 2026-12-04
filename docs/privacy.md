@@ -2,20 +2,23 @@
 
 This plugin has no server and collects nothing. It reads and stores no personal
 data and retains nothing. The skill runs through the user's agent on their machine, which touches the
-network to:
+network only in steps the user starts:
 
-- check for and pull updates to `github.com/expo/exact` with git when the skill
-  is used;
-- install missing prerequisites (rustup, Bun) by following their official
-  instructions, with the user;
-- run Exact's own `setup`, which downloads the toolchains and dependencies that
-  checkout pins (Rust toolchains, Bun packages, Binaryen, Hermes bundles,
-  crates, Playwright Chromium);
-- open an issue on `github.com/expo/exact`, only when the user asks for it and
-  approves the text first.
+- the one-time setup, which clones `github.com/expo/exact` at the commit pinned
+  in [`skills/exact/SKILL.md`](../skills/exact/SKILL.md) and runs that commit's
+  own `setup`, which downloads the toolchains and dependencies that commit locks
+  (Rust toolchains, Bun packages, Binaryen, Hermes bundles, crates, Playwright
+  Chromium);
+- installing missing prerequisites (rustup, Bun) by following their official
+  instructions, done by the user;
+- cloning `github.com/expo/exact-templates` at its pinned commit, only when the
+  user starts a new app from a template and agrees to the download;
+- opening an issue on `github.com/expo/exact`, only when the user asks for it
+  and approves the text first.
 
-The plugin ships no hooks or scripts and runs nothing in the background.
-Platform SDKs (Xcode, Android SDK) are never installed by this plugin.
+The plugin ships no hooks or scripts, runs nothing in the background, and never
+updates Exact on its own. Platform SDKs (Xcode, Android SDK) are never
+installed by this plugin.
 
 Your agent's model provider sees what your agent sends it, under its own policy.
 

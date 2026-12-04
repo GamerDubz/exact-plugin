@@ -1,7 +1,7 @@
 {
   "name": "exact",
-  "version": "0.5.1",
-  "description": "Build, run and test apps with Exact (expo/exact): sets up and updates the upstream checkout on use, then follows its start-here guide.",
+  "version": "0.6.0",
+  "description": "Build, run and test apps with Exact (expo/exact): uses a checkout pinned to one reviewed commit, set up once when you ask, then follows its start-here guide.",
   "author": {
     "name": "GamerDubz"
   },
