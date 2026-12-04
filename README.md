@@ -48,26 +48,20 @@ A newer Exact arrives only as a new plugin version with a new pin.
 
 ## One-time setup
 
-Setup is a step you start: ask your agent to "set up Exact". It then
-
-1. clones `https://github.com/expo/exact.git` to `~/exact` (or `$EXACT`),
-   checks out the pinned commit and verifies `git rev-parse HEAD` matches it;
-2. runs `bun scripts/exact.mjs setup --check` and points you to the official
-   [rustup](https://rustup.rs) and [Bun](https://bun.com/docs/installation)
-   instructions if either is missing;
-3. runs that commit's own `bun scripts/exact.mjs setup`, which installs the
-   toolchains and dependencies the pinned commit locks.
-
-On later uses the skill only checks that the checkout is at the pinned commit.
-If it is not, it asks you to rerun setup and does nothing else.
+You set Exact up yourself, once, by following the setup instructions in
+[expo/exact's README](https://github.com/expo/exact#readme) with the checkout at
+the pinned commit above. It needs [rustup](https://rustup.rs) and
+[Bun](https://bun.com/docs/installation). The skill downloads nothing: on each
+use it only checks that the checkout is at the pinned commit and asks you to
+set it up if it is not.
 
 ## Templates
 
-Only when you ask for a new app, and after you agree to the download, the
-agent clones `expo/exact-templates` to `~/.exact/templates` at the pinned
-commit, reads its `INDEX.md`, and runs
-`bun new.mjs <template> <path> --name <name> --bundle-id <id> --exact2 <exact>`
-so the app uses your pinned Exact checkout. The templates copy is never pulled.
+For a new app the skill can start from a template if you have
+[expo/exact-templates](https://github.com/expo/exact-templates) at its pinned
+commit in `~/.exact/templates`. It passes `--exact2 <your checkout>` so the
+template uses your pinned Exact. Without it, the skill uses Exact's plain
+starter.
 
 ## Privacy
 

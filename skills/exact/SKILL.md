@@ -25,31 +25,21 @@ Exact comes only with a new version of this plugin.
    directory containing `scripts/exact.mjs`.
 2. Verify it: `git -C <exact> rev-parse HEAD` must equal the pinned Exact
    commit above. If there is no checkout, or it is at another commit, stop and
-   tell the user to run the one-time setup below; do not run it yourself.
+   go to the one-time setup below.
 
-## One-time setup (only when the user starts it)
+## One-time setup (the user does it)
 
-Run this only when the user asks to set up Exact. Tell them what it does first:
-it downloads the pinned Exact commit and runs that commit's own `setup`.
+The skill never downloads Exact. If the checkout is missing or at another
+commit, tell the user to set it up themselves by following the setup
+instructions in [expo/exact's README](https://github.com/expo/exact#readme),
+checked out at the pinned commit above, and to say when it is done. Exact needs
+Rust through [rustup](https://rustup.rs) and
+[Bun](https://bun.com/docs/installation); point the user to those official
+instructions too. Platform SDKs (Xcode, Android SDK) are report-only. Never
+discard local changes in an existing checkout.
 
-1. Clone and pin, then verify:
-   ```sh
-   git clone https://github.com/expo/exact.git ~/exact
-   git -C ~/exact checkout --detach cf0ba5bb8e3e2bf7e134cc43b92b41222f8500f1
-   git -C ~/exact rev-parse HEAD   # must print the pinned commit
-   ```
-   If `<exact>` already exists, skip the clone and run
-   `git -C <exact> fetch origin cf0ba5bb8e3e2bf7e134cc43b92b41222f8500f1`
-   before the checkout. If it has local changes, never discard them: tell the
-   user and stop.
-2. Check prerequisites with `bun scripts/exact.mjs setup --check` from `<exact>`.
-   Exact needs Rust through rustup and Bun at the version in `package.json`'s
-   `packageManager` field. If either is missing, point the user to the official
-   instructions ([rustup.rs](https://rustup.rs),
-   [Bun installation](https://bun.com/docs/installation)); the user installs
-   them. Platform SDKs (Xcode, Android SDK) are report-only.
-3. Run `bun scripts/exact.mjs setup` from `<exact>`. It installs the
-   toolchains and dependencies that the pinned commit locks.
+When the user says setup is done, verify the commit again (step 1.2) and run
+`bun scripts/exact.mjs setup --check` from `<exact>`, which only reports.
 
 Call the checkout `<exact>` below.
 
@@ -70,20 +60,16 @@ for existing apps and for any other Exact work; never re-check templates on
 later uses.
 
 1. Use `~/.exact/templates` only if `git -C ~/.exact/templates rev-parse HEAD`
-   equals the pinned templates commit. Otherwise ask the user before
-   downloading it, then clone and pin:
-   ```sh
-   git clone https://github.com/expo/exact-templates.git ~/.exact/templates
-   git -C ~/.exact/templates checkout --detach b530e79849f79d7e461c4e2c6a1029cba0238296
-   git -C ~/.exact/templates rev-parse HEAD   # must print the pinned commit
-   ```
-   Never pull it.
+   equals the pinned templates commit. The skill never downloads it: if it is
+   missing or at another commit, tell the user they can get it themselves from
+   [expo/exact-templates](https://github.com/expo/exact-templates) at the
+   pinned commit, and use the plain `exact new` below meanwhile.
 2. Read its `INDEX.md` (or grep the `Keywords:` lines) and pick the template
    whose kind of app matches the request. If none fits, skip to the plain
    `exact new` below.
 3. Make the app from it with Bun:
    ```sh
-   bun ~/.exact/templates/new.mjs <template> <path> --name <name> --bundle-id <id>
+   bun ~/.exact/templates/new.mjs <template> <path> --name <name> --bundle-id <id> --exact2 <exact>
    cd <path> && bun exact.mjs test web
    ```
    Always pass `--exact2 <exact>` so the app uses the pinned checkout; never
@@ -103,8 +89,8 @@ bun exact.mjs pattern        # list starters; `pattern site` for a website
 bun exact.mjs verify         # build, run app.test.contract, check screens
 ```
 
-After a new plugin version moves the pinned commit and the user has rerun the
-setup, in an existing app: `bun exact.mjs update` rewrites generated Exact
+After a new plugin version moves the pinned commit and the user has moved
+their checkout to it, in an existing app: `bun exact.mjs update` rewrites generated Exact
 paths/patches; if it reports lock drift, run `bun exact.mjs lock`.
 
 Start from the nearest pattern, put the view in Contract and data logic in
