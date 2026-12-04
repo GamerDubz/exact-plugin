@@ -1,6 +1,6 @@
 {
   "name": "exact",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Build, run and test apps with Exact (expo/exact): sets up and updates the upstream checkout on use, then follows its start-here guide.",
   "author": {
     "name": "GamerDubz"

@@ -50,16 +50,16 @@ jobs:
           done
 
           if ! grep -q 'packageManager' "$ROOT/package.json"; then
-            echo "::error::package.json has no packageManager (Bun pin source)"
+            echo "::error::package.json has no packageManager (Bun version source)"
             missing=1
           else
-            pin="$(sed -n 's/.*"packageManager"[[:space:]]*:[[:space:]]*"bun@\([^"]*\)".*/\1/p' "$ROOT/package.json" | head -n1)"
-            if [[ -z "$pin" ]]; then
-              echo "::error::could not read bun@ pin from packageManager"
+            bun_version="$(sed -n 's/.*"packageManager"[[:space:]]*:[[:space:]]*"bun@\([^"]*\)".*/\1/p' "$ROOT/package.json" | head -n1)"
+            if [[ -z "$bun_version" ]]; then
+              echo "::error::could not read bun@ version from packageManager"
               missing=1
             else
-              echo "Bun pin: $pin"
-              echo "bun_pin=$pin" >> "$GITHUB_OUTPUT"
+              echo "Bun version: $bun_version"
+              echo "bun_version=$bun_version" >> "$GITHUB_OUTPUT"
             fi
           fi
 
