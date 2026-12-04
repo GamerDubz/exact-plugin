@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout plugin
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Checkout expo/exact
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: expo/exact
           path: _exact_upstream
