@@ -1,5 +1,6 @@
 {
   "name": "exact",
+  "displayName": "Exact by GamerDubz",
   "version": "0.6.0",
   "description": "Build, run and test apps with Exact (expo/exact): uses a checkout pinned to one reviewed commit, set up once when you ask, then follows its start-here guide.",
   "author": {

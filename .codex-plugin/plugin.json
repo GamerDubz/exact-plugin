@@ -20,7 +20,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Exact",
+    "displayName": "Exact by GamerDubz",
     "shortDescription": "Build apps with Exact",
     "longDescription": "Agent skill for Exact (github.com/expo/exact), the all-platform app framework where UI is written in Contract and data logic in TypeScript or Rust. The skill uses an Exact checkout pinned to one reviewed commit, which you set up once on request, and sends you to the checkout's start-here guide. When you start a new app, it can make it from a pinned commit of expo/exact-templates. Use it to scaffold apps and websites, run verify, and drive hosts with Exact's agent loop. Not affiliated with Expo. Exact is pre-1.0 and changes daily.",
     "category": "Coding",
