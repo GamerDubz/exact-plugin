@@ -1,12 +1,11 @@
 # Exact agent skills marketplace
 
 An agent skills marketplace with one skill, `exact`, by GamerDubz. The skill
-works with an [expo/exact](https://github.com/expo/exact) checkout pinned to one
-reviewed commit and follows that checkout's start-here guide. For a new app it
-can start from a pinned commit of
-[expo/exact-templates](https://github.com/expo/exact-templates). It vendors
-none of Exact, ships no scripts or hooks, and never updates Exact on its own.
-Not affiliated with Expo.
+builds Exact 3 apps (Contract UI, TypeScript logic, Rust hot paths) with the
+`exact` CLI from an [expo/exact](https://github.com/expo/exact) checkout pinned
+to one reviewed commit, and points your agent at that checkout's own guides. It
+vendors none of Exact, ships no scripts, hooks or MCP server, and never updates
+Exact on its own. Not affiliated with Expo.
 
 Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json).
 Claude Code and Codex manifests are included for those agents.
@@ -41,27 +40,35 @@ skills directory.
 
 | Repository | Commit (version and checksum) |
 |---|---|
-| `expo/exact` | `cf0ba5bb8e3e2bf7e134cc43b92b41222f8500f1` |
-| `expo/exact-templates` | `b530e79849f79d7e461c4e2c6a1029cba0238296` |
+| `expo/exact` (Exact 3, Rust 1.100.1) | `c57cc41a1f673c865cc600f17365050ef3ea244b` |
 
-A newer Exact arrives only as a new plugin version with a new pin.
+A newer Exact arrives only as a new plugin version with a new pin. Rust in your
+app builds with the toolchain that commit pins, not the newest Rust.
 
 ## One-time setup
 
-You set Exact up yourself, once, by following the setup instructions in
-[expo/exact's README](https://github.com/expo/exact#readme) with the checkout at
-the pinned commit above. It needs [rustup](https://rustup.rs) and
-[Bun](https://bun.com/docs/installation). The skill downloads nothing: on each
-use it only checks that the checkout is at the pinned commit and asks you to
-set it up if it is not.
+You set Exact up yourself, once, by following the **Install** section of
+[expo/exact's README](https://github.com/expo/exact#install) with the checkout
+at the pinned commit above. It needs [Git](https://git-scm.com),
+[rustup](https://rustup.rs) and [Bun](https://bun.com/docs/installation), and
+installs the `exact` command with `cargo install`. The skill downloads nothing:
+on each use it checks the checkout's commit and that `exact` runs, and asks you
+to set it up if not. Apps made with Exact 2 need `exact migrate --from-exact2`
+first.
+
+## CLI, not MCP
+
+The skill drives Exact through the `exact` CLI: it covers checking, tests,
+`verify`, the dev server and driving a running app, with `--json` results.
+Exact also has an `exact-agent-mcp` server, but it only inspects a running
+app's declared operations, isn't part of Exact's documented install, and would
+need a binary you build yourself, so this plugin does not register it.
 
 ## Templates
 
-For a new app the skill can start from a template if you have
-[expo/exact-templates](https://github.com/expo/exact-templates) at its pinned
-commit in `~/.exact/templates`. It passes `--exact2 <your checkout>` so the
-template uses your pinned Exact. Without it, the skill uses Exact's plain
-starter.
+[expo/exact-templates](https://github.com/expo/exact-templates) still targets
+Exact 2, so the skill does not use it on this pin. New apps start from Exact's
+own Hello app or Contract patterns.
 
 ## Privacy
 

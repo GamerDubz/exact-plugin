@@ -35,9 +35,18 @@ jobs:
           ROOT="_exact_upstream"
           missing=0
           for path in \
-            scripts/exact.mjs \
-            docs/start-here.md \
-            docs/start-here-site.md \
+            cli/Cargo.toml \
+            cli/REFERENCE.md \
+            contract/cli/Cargo.toml \
+            host/windows \
+            web/AUTHORING.md \
+            web/DATA.md \
+            contract/reference/docs/contract-grammar.md \
+            contract/reference/docs/recipes/tests.md \
+            contract/reference/docs/patterns \
+            apps/hello/app.contract \
+            apps/hello/app.json \
+            apps/caltrain/data \
             rust-toolchain.toml \
             package.json
           do
@@ -63,12 +72,14 @@ jobs:
             fi
           fi
 
-          if ! grep -Eq "verb === 'setup'" "$ROOT/scripts/exact.mjs"; then
-            echo "::error::scripts/exact.mjs does not expose setup"
-            missing=1
-          else
-            echo "ok setup subcommand"
-          fi
+          for verb in setup check test verify dev migrate explain feedback module; do
+            if ! grep -q "^## \`$verb\`" "$ROOT/cli/REFERENCE.md"; then
+              echo "::error::exact CLI no longer documents the $verb verb"
+              missing=1
+            else
+              echo "ok exact $verb"
+            fi
+          done
 
           if [[ "$missing" -ne 0 ]]; then
             echo "layout_ok=false" >> "$GITHUB_OUTPUT"

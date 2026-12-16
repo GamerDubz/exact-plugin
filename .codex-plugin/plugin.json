@@ -1,7 +1,7 @@
 {
   "name": "exact",
-  "version": "0.6.1",
-  "description": "Build, run and test apps with Exact (expo/exact): uses a checkout pinned to one reviewed commit, that you set up yourself, then follows its start-here guide.",
+  "version": "0.7.0",
+  "description": "Build, run and test apps with Exact 3 (expo/exact): Contract UI, TypeScript logic and Rust hot paths, using an exact CLI built from a checkout pinned to one reviewed commit that you set up yourself.",
   "author": {
     "name": "GamerDubz",
     "url": "https://github.com/GamerDubz"
@@ -15,14 +15,15 @@
     "contract",
     "cross-platform",
     "native",
-    "templates",
-    "agent-skills"
+    "agent-skills",
+    "rust",
+    "typescript"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Exact by GamerDubz",
     "shortDescription": "Build apps with Exact",
-    "longDescription": "Agent skill for Exact (github.com/expo/exact), the all-platform app framework where UI is written in Contract and data logic in TypeScript or Rust. The skill uses an Exact checkout pinned to one reviewed commit, which you set up yourself, and sends you to the checkout's start-here guide. When you start a new app, it can start from your copy of expo/exact-templates at its pinned commit. Use it to scaffold apps and websites, run verify, and drive hosts with Exact's agent loop. Not affiliated with Expo. Exact is pre-1.0 and changes daily.",
+    "longDescription": "Agent skill for Exact 3 (github.com/expo/exact), the all-platform app framework where UI is written in Contract, app logic in TypeScript and hot paths in Rust. The skill uses the exact CLI built from a checkout pinned to one reviewed commit, which you set up yourself, and points your agent at the checkout's own guides and recipes. Use it to start apps and websites, gate them with exact test and exact verify, and drive running apps from the CLI. Not affiliated with Expo. Exact is pre-1.0 and changes daily.",
     "category": "Coding",
     "developerName": "GamerDubz",
     "websiteUrl": "https://github.com/GamerDubz/exact-plugin",
@@ -30,9 +31,9 @@
     "termsOfServiceUrl": "https://github.com/GamerDubz/exact-plugin/blob/main/LICENSE",
     "logo": "./.claude-plugin/icon.png",
     "defaultPrompt": [
-      "Set up Exact and build a todo list app verified on web.",
-      "Start a chat app from the Exact templates and pass its web tests.",
-      "Start an Exact website from the site pattern and pass its tests."
+      "Check my Exact setup and build a todo list app verified on web.",
+      "Make an Exact website from the site pattern and pass exact verify.",
+      "Move the hot path in my Exact app's app.ts to Rust and keep its tests passing."
     ]
   }
 }

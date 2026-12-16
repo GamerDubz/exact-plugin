@@ -8,7 +8,7 @@
     {
       "name": "exact",
       "source": "./",
-      "description": "Set up a pinned expo/exact checkout once, then follow its start-here guide to build, run and test an Exact app.",
+      "description": "Build, run and test Exact 3 apps (Contract, TypeScript, Rust) with the exact CLI from a checkout pinned to one reviewed commit.",
       "category": "development",
       "keywords": [
         "exact",
@@ -16,7 +16,9 @@
         "contract",
         "cross-platform",
         "native",
-        "agent-skills"
+        "agent-skills",
+        "rust",
+        "typescript"
       ]
     }
   ]
