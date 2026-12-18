@@ -1,6 +1,6 @@
 {
   "name": "exact",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Build, run and test apps with Exact 3 (expo/exact): Contract UI, TypeScript logic and Rust hot paths, using an exact CLI built from a checkout pinned to one reviewed commit that you set up yourself.",
   "author": {
     "name": "GamerDubz",

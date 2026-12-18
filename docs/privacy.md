@@ -6,9 +6,9 @@ network only to:
 
 - read your Exact checkout and run its commands locally, which may use the
   network for whatever that pinned commit's own tools fetch;
-- open an issue on `github.com/expo/exact`, or send an Exact authoring diary
-  to Expo with `exact feedback send`, only when the user asks for it and
-  approves what is sent first.
+- nothing else. The skill never runs `exact feedback send` and never opens
+  issues or posts anywhere; it drafts a bug report in the chat for you to
+  file yourself.
 
 The skill never downloads or installs Exact; you set it up yourself.
 The plugin ships no hooks, scripts or MCP server, runs nothing in the background, and never

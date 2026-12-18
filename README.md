@@ -72,12 +72,9 @@ own Hello app or Contract patterns.
 
 ## Privacy
 
-The plugin has no server and keeps no data. The skill sends data to a service
-outside your machine only when you ask for it and approve what is sent:
-
-- `github.com/expo/exact`: an issue describing an Exact bug.
-- Expo's feedback collector: an Exact authoring diary, through
-  `exact feedback send`.
+The plugin has no server, keeps no data and sends nothing anywhere. It never
+runs `exact feedback send` or files issues: when Exact has a bug, the skill
+drafts the report in the chat and you file it yourself.
 
 Exact's own commands may download what the pinned commit's tools fetch. See
 [docs/privacy.md](docs/privacy.md). Terms: [LICENSE](LICENSE).

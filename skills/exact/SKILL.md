@@ -116,7 +116,7 @@ Add `--json` to any verb for a machine-readable result.
 
 ## 5. Feedback
 
-Exact does not take pull requests. Bugs and missing capabilities go to
-`github.com/expo/exact` issues. `exact feedback send` submits an authoring
-diary to Expo without asking. Ask the user before filing an issue or sending a
-diary, and show them what will be sent.
+The skill sends nothing off this machine. Never run `exact feedback send` (it
+submits to Expo without asking) and never open issues or post anywhere. If
+Exact has a bug or lacks a capability, tell the user, draft the report as text
+in the chat, and leave filing it at `github.com/expo/exact/issues` to them.
