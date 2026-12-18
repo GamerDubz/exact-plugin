@@ -73,7 +73,7 @@ jobs:
           fi
 
           for verb in setup check test verify dev migrate explain feedback module; do
-            if ! grep -q "^## \`$verb\`" "$ROOT/cli/REFERENCE.md"; then
+            if ! grep -Eq "^#{2,3} \`$verb\`[[:blank:]]*$" "$ROOT/cli/REFERENCE.md"; then
               echo "::error::exact CLI no longer documents the $verb verb"
               missing=1
             else
